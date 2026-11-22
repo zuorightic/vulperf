@@ -1,0 +1,210 @@
+# =============================================================================
+# .gitignore — RV64IM core project
+#
+# Covered flows: C++/CMake, Python, Verilog/SystemVerilog/Verilator
+# Patterns without a leading "/" match at any depth, so they also cover the
+# per-subproject build trees (e.g. svsrc/*/obj_dir, coremark/**/build).
+#
+# Sources and test data stay tracked on purpose:
+#   isatest/*.json          (ISA test vectors)
+#   svsrc/**/*.sv           (handwritten RTL)
+#   vulsrc/**/*.cpp         (VulCPP model)
+#   vultools/**             (generators + vullib)
+#   coremark sources & Makefiles
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# C++ / CMake
+# -----------------------------------------------------------------------------
+
+# Out-of-source and in-source build directories
+build/
+build-*/
+cmake-build-*/
+_build/
+out/
+install/
+
+# In-source CMake leftovers (e.g. ./CMakeFiles from a stray `cmake .`)
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+Testing/
+CMakeUserPresets.json
+compile_commands.json
+*.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled objects, libraries and binaries
+*.o
+*.obj
+*.lo
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.d
+*.gch
+*.pch
+a.out
+
+# Coverage / profiling / debug output
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+*.dSYM/
+# core dumps only — anchored so the RTL/CPP source dirs svsrc/core, vulsrc/core
+# are NOT ignored
+/core
+core.[0-9]*
+vgcore.*
+*.stackdump
+
+# clangd / ccls caches
+.cache/
+.clangd/
+.ccls-cache/
+
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+
+# Byte-compiled / cached files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Distribution / packaging
+dist/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / lint / type-check caches and reports
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+
+# Jupyter
+.ipynb_checkpoints/
+
+
+# -----------------------------------------------------------------------------
+# Verilog / SystemVerilog / Verilator
+# -----------------------------------------------------------------------------
+
+# Verilator-generated build tree (--Mdir obj_dir, per-subproject obj_dir/)
+obj_dir/
+V*.mk
+V*__verFiles.dat
+*.__verFiles.dat
+
+# Compiled simulation models and shared objects dropped next to sources
+*.vvp
+*.vpi
+*.vpkg
+
+# Simulation waveforms
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+*.ghw
+*.lxt
+*.lxt2
+*.wlf
+*.shm/
+*.wdb
+wave*.vcd
+dump.vcd
+
+# Commercial simulator build trees and byproducts
+simv
+simv.daidir/
+*.daidir/
+csrc/
+DVEfiles/
+novas.*
+verdiLog/
+xsim.dir/
+xcelium.d/
+work/
+*.jou
+*.log
+
+# Xilinx / Vivado project output
+.Xil/
+*.xpr
+*.rpt
+*.bit
+
+
+# -----------------------------------------------------------------------------
+# Misc (OS / editor noise)
+# -----------------------------------------------------------------------------
+
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+vultools
+
+.agents
+.codex
+.vscode
+
+
+
+# -----------------------------------------------------------------------------
+# Chisel / Scala / sbt (chsrc)
+# -----------------------------------------------------------------------------
+
+# sbt build output (matches chsrc/target/, project/target/, any depth)
+target/
+project/project/
+
+# JVM / Scala compiled classes dropped outside target/
+*.class
+
+# Chisel/firtool-generated RTL and FIRRTL intermediates; regenerate via
+# `sbt 'runMain rv64.Generate*'` (make lint-* and chsrc/coremark/run.sh do it)
+generated/
+*.fir
+
+# chiselsim/svsim and chiseltest scratch work directories
+test_run_dir/
+
+# Metals / Bloop / build-server caches
+.metals/
+.bloop/
+.bsp/
+.scala-build/
+.idea/

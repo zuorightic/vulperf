@@ -1,0 +1,16 @@
+CoreMark upstream provenance
+
+Source directory: src/coremark/coremark
+Upstream repository: https://github.com/eembc/coremark.git
+Original HEAD commit: 1f483d5b8316753a742cbf5590caf5bd0a4e4777
+Git metadata backup (relative to workspace): .local-backups/coremark-20261122T122402521Z/git-metadata
+
+LICENSE.md and all existing source copyright notices are preserved unchanged.
+The working tree contained local changes before Git metadata was moved:
+ M barebones/core_portme.mak
+ M posix/core_portme.mak
+ M simple/core_portme.mak
+?? rv64im-baremetal/
+
+The recorded commit identifies the upstream base; local changes are retained.
+Restore metadata by moving the backup directory to src/coremark/coremark/.git.

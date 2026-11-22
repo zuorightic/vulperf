@@ -1,0 +1,16 @@
+date_utc=2026-09-28T09:24:33.173528+00:00
+cpu_affinity=0
+warmup=1 per backend; measured=5 per backend, alternating; single process
+gsim run=1 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=2.150339324 cycles_per_wall_second=4171884.363 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+verilator run=1 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=6.248010837 cycles_per_wall_second=1435811.690 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+gsim run=2 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=2.120792733 cycles_per_wall_second=4230006.478 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+verilator run=2 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=6.255529945 cycles_per_wall_second=1434085.853 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+gsim run=3 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=2.146291158 cycles_per_wall_second=4179753.044 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+verilator run=3 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=6.248420454 cycles_per_wall_second=1435717.565 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+gsim run=4 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=2.126876694 cycles_per_wall_second=4217906.485 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+verilator run=4 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=6.250365685 cycles_per_wall_second=1435270.743 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+gsim run=5 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=2.115582200 cycles_per_wall_second=4240424.693 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+verilator run=5 COREMARK_SIM_RESULT cycles=8970967 wall_seconds=6.248345945 cycles_per_wall_second=1435734.685 instret=3681166 cpi=2.436991 branch_predictions=697943 branch_mispredictions=100218 btb_hits=659610 branch_accuracy=0.856409 magic=0x434f52454d41524b
+gsim median_cycles_per_second=4217906.485 min=4171884.363 max=4240424.693
+verilator median_cycles_per_second=1435717.565 min=1434085.853 max=1435811.690
+median_speedup=2.937839

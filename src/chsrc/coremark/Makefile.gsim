@@ -1,0 +1,23 @@
+GSIM ?= gsim
+GSIM_CXX ?= clang++-19
+GSIM_CXXFLAGS ?= -O3 -std=c++17
+GEN := gsim_build
+FIR := ../generated/gsim/CoreMarkGSIM.fir
+
+.PHONY: build run clean
+build: $(GEN)/coremark
+
+$(GEN)/model.stamp: $(FIR) Makefile.gsim
+	mkdir -p $(GEN)
+	rm -f $(GEN)/CoreMarkGSIM*.cpp $(GEN)/CoreMarkGSIM.h
+	$(GSIM) --dir=$(GEN) $(FIR) > $(GEN)/generate.log 2>&1
+	touch $@
+
+$(GEN)/coremark: gsim_main.cpp $(GEN)/model.stamp Makefile.gsim
+	$(GSIM_CXX) $(GSIM_CXXFLAGS) -I$(GEN) gsim_main.cpp $(GEN)/CoreMarkGSIM*.cpp -o $@
+
+run: build
+	./$(GEN)/coremark
+
+clean:
+	rm -rf $(GEN)
