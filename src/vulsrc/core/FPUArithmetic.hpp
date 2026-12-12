@@ -578,8 +578,9 @@ TICK_IMPL() {
     }
 
     else if (state == FPUA_MUL_ACC_LO) {
-        // True carry out of the low 53-bit half; the upper half adds it next.
-        Int<54> mul_low_sum =mul_accum.get().at<52, 0>() + mul_term_shifted_q.get().at<52, 0>();
+        // Widen before adding so bit 53 carries into the high half.
+        Int<54> mul_low_sum = Int<54>(mul_accum.get().at<52, 0>())
+                            + Int<54>(mul_term_shifted_q.get().at<52, 0>());
         Int<106> next = mul_accum.get();
         next.at<52, 0>() = mul_low_sum.at<52, 0>();
         mul_accum.setnext(next);
